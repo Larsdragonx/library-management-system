@@ -1,0 +1,23 @@
+# Временные файлы
+*.tmp
+*.log
+*.swp
+
+# Файлы IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Файлы ОС
+.DS_Store
+Thumbs.db
+
+# Зависимости
+node_modules/
+__pycache__/
+*.pyc
+
+# Секреты
+.env
+*.key
+*.pem
