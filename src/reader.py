@@ -5,6 +5,8 @@
 class Reader:
     """Класс для представления читателя библиотеки"""
     
+    MAX_BOOKS = 5  # максимальное количество книг у читателя
+    
     def __init__(self, name, reader_id, phone=""):
         self.name = name
         self.reader_id = reader_id
@@ -14,6 +16,8 @@ class Reader:
     
     def borrow_book(self, book_title):
         """Читатель берёт книгу"""
+        if len(self.borrowed_books) >= self.MAX_BOOKS:
+            return f"Ошибка: {self.name} уже взял максимальное количество книг ({self.MAX_BOOKS})"
         self.borrowed_books.append(book_title)
         self.history.append(f"Взял: {book_title}")
         return f"Читатель {self.name} взял книгу '{book_title}'"
@@ -24,7 +28,7 @@ class Reader:
             self.borrowed_books.remove(book_title)
             self.history.append(f"Вернул: {book_title}")
             return f"Читатель {self.name} вернул книгу '{book_title}'"
-        return f"Книга '{book_title}' не найдена у читателя"
+        return f"Ошибка: Книга '{book_title}' не найдена у читателя {self.name}"
     
     def get_borrowed_books(self):
         """Показать все взятые книги"""
@@ -60,6 +64,17 @@ class ReaderManager:
             reader_name = self.readers[reader_id].name
             del self.readers[reader_id]
             return f"Читатель {reader_name} удалён"
+        return "Читатель не найден"
+    
+    def update_reader(self, reader_id, name=None, phone=None):
+        """Обновить данные читателя"""
+        reader = self.find_reader(reader_id)
+        if reader:
+            if name:
+                reader.name = name
+            if phone:
+                reader.phone = phone
+            return f"Данные читателя {reader_id} обновлены"
         return "Читатель не найден"
     
     def list_all_readers(self):
